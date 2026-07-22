@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solutions Digitales - Organismes de Formation</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Particle Canvas Background -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">Solutions Formation</span>
+      </div>
+      <div class="nav-links">
+        <a href="#pyramid" class="nav-link" data-color="cyan">PYRAMID</a>
+        <a href="#deliberata" class="nav-link" data-color="violet">DELIBERATA</a>
+        <a href="#capsule" class="nav-link" data-color="rose">CAPSULE NOMADE</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </div>
+      <div class="nav-toggle" id="navToggle">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-glow"></div>
+    <div class="container hero-content">
+      <div class="hero-badge" data-aos="fade-up">
+        <span>✨ Écosystème digital</span>
+      </div>
+      <h1 class="hero-title" data-aos="fade-up" data-aos-delay="200">
+        Les solutions digitales<br />
+        <span class="gradient-text">au service des organismes<br />de formation</span>
+      </h1>
+      <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="400">
+        Explorez notre écosystème de solutions pour mieux gérer, accompagner 
+        et valoriser vos activités.
+      </p>
+      <div class="hero-actions" data-aos="fade-up" data-aos-delay="600">
+        <button class="btn-primary btn-glow" onclick="scrollToSolutions()">
+          Commencer l'exploration
+          <span class="btn-arrow">→</span>
+        </button>
+      </div>
+      <div class="scroll-indicator" data-aos="fade-up" data-aos-delay="1000">
+        <span>Découvrir nos solutions</span>
+        <div class="scroll-mouse">
+          <div class="scroll-dot"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SOLUTIONS OVERVIEW ===== -->
+  <section class="solutions-overview" id="solutions">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <h2 class="section-title">Notre <span class="gradient-text">écosystème</span></h2>
+        <p class="section-desc">Trois solutions complémentaires pour accompagner chaque aspect de votre activité</p>
+      </div>
+
+      <div class="solutions-cards" id="solutionsCards">
+        <!-- PYRAMID -->
+        <div class="solution-card" data-color="cyan" data-aos="fade-up" data-aos-delay="100" onclick="scrollToSection('pyramid')">
+          <div class="card-glow"></div>
+          <div class="card-icon">
+            <div class="icon-box cyan">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+              </svg>
+            </div>
+          </div>
+          <h3 class="card-title">PYRAMID</h3>
+          <p class="card-subtitle">La gestion et le pilotage</p>
+          <p class="card-desc">ERP complet pour centraliser votre gestion et piloter votre activité en temps réel.</p>
+          <div class="card-tags">
+            <span>ERP</span>
+            <span>Gestion</span>
+            <span>Pilotage</span>
+          </div>
+          <button class="card-btn">
+            Découvrir
+            <span>→</span>
+          </button>
+        </div>
+
+        <!-- DELIBERATA -->
+        <div class="solution-card" data-color="violet" data-aos="fade-up" data-aos-delay="300" onclick="scrollToSection('deliberata')">
+          <div class="card-glow"></div>
+          <div class="card-icon">
+            <div class="icon-box violet">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>
+              </svg>
+            </div>
+          </div>
+          <h3 class="card-title">DELIBERATA</h3>
+          <p class="card-subtitle">L'accompagnement et la transformation numérique</p>
+          <p class="card-desc">Accompagnement sur mesure dans votre transformation numérique, de la stratégie au déploiement.</p>
+          <div class="card-tags">
+            <span>Stratégie</span>
+            <span>Transformation</span>
+            <span>Accompagnement</span>
+          </div>
+          <button class="card-btn">
+            Découvrir
+            <span>→</span>
+          </button>
+        </div>
+
+        <!-- CAPSULE NOMADE -->
+        <div class="solution-card" data-color="rose" data-aos="fade-up" data-aos-delay="500" onclick="scrollToSection('capsule')">
+          <div class="card-glow"></div>
+          <div class="card-icon">
+            <div class="icon-box rose">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 002 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                <line x1="12" y1="22.08" x2="12" y2="12"/>
+              </svg>
+            </div>
+          </div>
+          <h3 class="card-title">CAPSULE NOMADE</h3>
+          <p class="card-subtitle">L'expérience et l'événementiel</p>
+          <p class="card-desc">Créez des expériences mémorables pour vos événements d'entreprise et moments de cohésion.</p>
+          <div class="card-tags">
+            <span>Événementiel</span>
+            <span>Expérience</span>
+            <span>Créativité</span>
+          </div>
+          <button class="card-btn">
+            Découvrir
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PYRAMID SECTION ===== -->
+  <section class="solution-section" id="pyramid">
+    <div class="section-bg" data-color="cyan"></div>
+    <div class="container">
+      <div class="solution-header" data-aos="fade-up">
+        <div class="solution-badge cyan-badge">ERP</div>
+        <h2 class="solution-title">PYRAMID,<br /><span class="gradient-text-cyan">l'ERP au service de vos enjeux</span></h2>
+        <p class="solution-desc">
+          Pyramid est un logiciel ERP permettant aux organismes de formation 
+          de centraliser leur gestion et d'avoir une vision globale de leur activité.
+        </p>
+      </div>
+
+      <div class="advantages-grid" data-aos="fade-up">
+        <div class="advantage-card" data-color="cyan">
+          <div class="adv-icon"><span>⚡</span></div>
+          <h4>Unicité</h4>
+          <p>Une base de données unique permettant de centraliser les informations.</p>
+        </div>
+        <div class="advantage-card" data-color="cyan">
+          <div class="adv-icon"><span>👁</span></div>
+          <h4>Contrôle</h4>
+          <p>Une vision globale de l'activité en temps réel.</p>
+        </div>
+        <div class="advantage-card" data-color="cyan">
+          <div class="adv-icon"><span>🚀</span></div>
+          <h4>Productivité</h4>
+          <p>Automatisation des tâches et partage des informations.</p>
+        </div>
+        <div class="advantage-card" data-color="cyan">
+          <div class="adv-icon"><span>🎯</span></div>
+          <h4>Optimisation</h4>
+          <p>Amélioration des processus et réduction des coûts.</p>
+        </div>
+      </div>
+
+      <h3 class="modules-title" data-aos="fade-up">Modules fonctionnels</h3>
+      <div class="modules-grid" data-aos="fade-up">
+        <div class="module-card">
+          <div class="module-header cyan-glow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#00d4ff" stroke-width="1.5">
+              <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18"/>
+              <path d="M16 10a4 4 0 01-8 0"/>
+            </svg>
+            <h4>Gestion des achats</h4>
+          </div>
+          <ul class="module-features">
+            <li>Devis</li>
+            <li>Fournisseurs</li>
+            <li>Commandes</li>
+            <li>Réception</li>
+            <li>Facturation</li>
+          </ul>
+        </div>
+        <div class="module-card">
+          <div class="module-header cyan-glow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#00d4ff" stroke-width="1.5">
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <h4>Gestion des ventes</h4>
+          </div>
+          <ul class="module-features">
+            <li>Clients</li>
+            <li>Devis</li>
+            <li>Commandes</li>
+            <li>Expédition</li>
+            <li>Factures</li>
+          </ul>
+        </div>
+        <div class="module-card">
+          <div class="module-header cyan-glow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#00d4ff" stroke-width="1.5">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/>
+            </svg>
+            <h4>Gestion de l'activité</h4>
+          </div>
+          <ul class="module-features">
+            <li>Stocks</li>
+            <li>Qualité</li>
+            <li>Traçabilité</li>
+            <li>Comptabilité</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DELIBERATA SECTION ===== -->
+  <section class="solution-section" id="deliberata">
+    <div class="section-bg" data-color="violet"></div>
+    <div class="container">
+      <div class="solution-header" data-aos="fade-up">
+        <div class="solution-badge violet-badge">Accompagnement</div>
+        <h2 class="solution-title">DELIBERATA,<br /><span class="gradient-text-violet">votre partenaire dans votre transformation numérique</span></h2>
+        <p class="solution-desc">
+          Depuis 20 ans, Délibérata accompagne les organisations dans leurs 
+          projets numériques, de la réflexion stratégique jusqu'au déploiement opérationnel.
+        </p>
+      </div>
+
+      <div class="values-grid" data-aos="fade-up">
+        <div class="value-item" data-color="violet">
+          <span class="value-num">01</span>
+          <h4>Définir une stratégie numérique</h4>
+        </div>
+        <div class="value-item" data-color="violet">
+          <span class="value-num">02</span>
+          <h4>Identifier les outils adaptés</h4>
+        </div>
+        <div class="value-item" data-color="violet">
+          <span class="value-num">03</span>
+          <h4>Accompagner les changements</h4>
+        </div>
+        <div class="value-item" data-color="violet">
+          <span class="value-num">04</span>
+          <h4>Piloter les projets</h4>
+        </div>
+        <div class="value-item" data-color="violet">
+          <span class="value-num">05</span>
+          <h4>Maximiser l'impact des solutions</h4>
+        </div>
+        <div class="value-item" data-color="violet">
+          <span class="value-num">06</span>
+          <h4>Assurer la pérennité des usages</h4>
+        </div>
+      </div>
+
+      <h3 class="modules-title" data-aos="fade-up">Notre méthodologie</h3>
+      <div class="timeline" data-aos="fade-up">
+        <div class="timeline-line"></div>
+        
+        <div class="timeline-item" data-aos="fade-right">
+          <div class="timeline-dot" data-color="violet"></div>
+          <div class="timeline-content">
+            <div class="tl-num">1</div>
+            <h4>Analyse des besoins</h4>
+            <p>Comprendre votre contexte, vos objectifs et vos contraintes.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-aos="fade-left">
+          <div class="timeline-dot" data-color="violet"></div>
+          <div class="timeline-content">
+            <div class="tl-num">2</div>
+            <h4>Définition de la stratégie</h4>
+            <p>Élaborer une feuille de route adaptée à vos enjeux.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-aos="fade-right">
+          <div class="timeline-dot" data-color="violet"></div>
+          <div class="timeline-content">
+            <div class="tl-num">3</div>
+            <h4>Déploiement des solutions</h4>
+            <p>Mettre en œuvre les outils et solutions sélectionnés.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-aos="fade-left">
+          <div class="timeline-dot" data-color="violet"></div>
+          <div class="timeline-content">
+            <div class="tl-num">4</div>
+            <h4>Accompagnement des utilisateurs</h4>
+            <p>Former et supporter vos équipes pour une adoption réussie.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-aos="fade-right">
+          <div class="timeline-dot" data-color="violet"></div>
+          <div class="timeline-content">
+            <div class="tl-num">5</div>
+            <h4>Amélioration continue</h4>
+            <p>Mesurer, ajuster et optimiser en continu.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CAPSULE NOMADE SECTION ===== -->
+  <section class="solution-section" id="capsule">
+    <div class="section-bg" data-color="rose"></div>
+    <div class="container">
+      <div class="solution-header" data-aos="fade-up">
+        <div class="solution-badge rose-badge">Expérience</div>
+        <h2 class="solution-title">CAPSULE NOMADE,<br /><span class="gradient-text-rose">créer des expériences mémorables</span></h2>
+        <p class="solution-desc">
+          Capsule Nomade accompagne la création d'événements personnalisés 
+          et d'expériences uniques pour vos équipes et vos partenaires.
+        </p>
+      </div>
+
+      <div class="ambiance-grid" data-aos="fade-up">
+        <div class="ambiance-card" style="--accent: #f472b6;">
+          <div class="ambiance-glow"></div>
+          <div class="ambiance-icon">🎉</div>
+          <h4>Événements d'entreprise</h4>
+          <p>Des moments forts qui marquent les esprits.</p>
+        </div>
+        <div class="ambiance-card" style="--accent: #fb923c;">
+          <div class="ambiance-glow"></div>
+          <div class="ambiance-icon">🤝</div>
+          <h4>Moments de cohésion</h4>
+          <p>Renforcez les liens au sein de vos équipes.</p>
+        </div>
+        <div class="ambiance-card" style="--accent: #f472b6;">
+          <div class="ambiance-glow"></div>
+          <div class="ambiance-icon">🏔️</div>
+          <h4>Séminaires</h4>
+          <p>Des séminaires inspirants et productifs.</p>
+        </div>
+        <div class="ambiance-card" style="--accent: #fb923c;">
+          <div class="ambiance-glow"></div>
+          <div class="ambiance-icon">💫</div>
+          <h4>Expériences collaborateurs</h4>
+          <p>Valorisez vos talents avec des expériences uniques.</p>
+        </div>
+      </div>
+
+      <div class="capsule-values" data-aos="fade-up">
+        <div class="capsule-value-card" style="--hue: 330;">
+          <div class="cv-icon">🎨</div>
+          <h4>Créativité</h4>
+          <p>Des concepts originaux pensés sur mesure pour vous.</p>
+        </div>
+        <div class="capsule-value-card" style="--hue: 20;">
+          <div class="cv-icon">✨</div>
+          <h4>Personnalisation</h4>
+          <p>Chaque détail est adapté à votre identité et vos valeurs.</p>
+        </div>
+        <div class="capsule-value-card" style="--hue: 330;">
+          <div class="cv-icon">🌟</div>
+          <h4>Qualité d'expérience</h4>
+          <p>Un soin particulier apporté à chaque moment vécu.</p>
+        </div>
+        <div class="capsule-value-card" style="--hue: 20;">
+          <div class="cv-icon">🤲</div>
+          <h4>Accompagnement sur mesure</h4>
+          <p>Un suivi personnalisé de A à Z pour votre projet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta-section" id="contact">
+    <div class="container">
+      <div class="cta-card" data-aos="zoom-in">
+        <div class="cta-glow"></div>
+        <h2 class="cta-title">Prêt à <span class="gradient-text">transformer votre organisation ?</span></h2>
+        <p class="cta-desc">
+          Discutons de vos besoins et trouvons ensemble la solution adaptée à votre organisme de formation.
+        </p>
+        <div class="cta-actions">
+          <button class="btn-primary btn-glow" onclick="openContact()">
+            Demander une démonstration
+            <span class="btn-arrow">→</span>
+          </button>
+          <button class="btn-secondary" onclick="openContact()">
+            Nous contacter
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="logo-icon">✦</span>
+          <span>Solutions Formation</span>
+        </div>
+        <div class="footer-links">
+          <a href="#pyramid">PYRAMID</a>
+          <a href="#deliberata">DELIBERATA</a>
+          <a href="#capsule">CAPSULE NOMADE</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-copy">
+          © 2026 Solutions Formation. Tous droits réservés.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Contact Modal -->
+  <div class="modal-overlay" id="contactModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeContact()">✕</button>
+      <h3>Parlons de votre projet</h3>
+      <p>Laissez-nous un message, nous vous répondrons sous 24h.</p>
+      <form class="contact-form" onsubmit="handleForm(event)">
+        <div class="form-group">
+          <input type="text" placeholder="Votre nom" required />
+        </div>
+        <div class="form-group">
+          <input type="email" placeholder="Votre email" required />
+        </div>
+        <div class="form-group">
+          <input type="text" placeholder="Votre organisme" />
+        </div>
+        <div class="form-group">
+          <textarea placeholder="Décrivez votre projet..." rows="4" required></textarea>
+        </div>
+        <button type="submit" class="btn-primary btn-glow" style="width: 100%; justify-content: center;">
+          Envoyer
+          <span class="btn-arrow">→</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
